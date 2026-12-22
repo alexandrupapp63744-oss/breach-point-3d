@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Breach Point 3D v53</title>
+<title>Breach Point 3D v54</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#0a0d12;font-family:Consolas,"Courier New",monospace;color:#e8edf5}
@@ -221,7 +221,7 @@ button{font:inherit;font-size:20px;padding:12px 30px;background:#50dc8c;color:#0
  <div id="mmain">
   <div id="pane-home">
    <div id="mleft">
-    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 53 · PLANT AT BOTH SITES, FASTER</div>
+    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 54 · GOOGLE SIGN-IN ON</div>
     <div id="gow"><button id="go">DEPLOY</button><div id="gosub"></div><div id="goarr">&#10148;</div></div>
     <p id="ms">Attackers start outside, grapple to the roof, breach the striped walls and plant the bomb on the green site. Defenders stop them or defuse it. Solo: you attack AI defenders. With friends in a room: no bots, players split into attackers and defenders.</p>
     <div id="dif"></div><div id="mapsel"></div>
@@ -2245,7 +2245,7 @@ buildCls();buildDif();reset();render();requestAnimationFrame(loop);
 <script>
 // ---- v52: Sign in with Google, remembered on this browser ----
 // Paste the OAuth "Web application" client ID from Google Cloud here. It is public by design (not a password).
-const GOOGLE_CLIENT_ID='';
+const GOOGLE_CLIENT_ID='1011923899121-131vebi3dm7368nf1dqsqkhfk81r7ndk.apps.googleusercontent.com';
 const GA_K='bp3d_gacct';
 function gaGet(){try{return JSON.parse(localStorage.getItem(GA_K)||'null')}catch(e){return null}}
 function gaJwt(t){try{const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))))}catch(e){return null}}
