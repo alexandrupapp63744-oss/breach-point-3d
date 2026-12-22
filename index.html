@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Breach Point 3D v54</title>
+<title>Breach Point 3D v55</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#0a0d12;font-family:Consolas,"Courier New",monospace;color:#e8edf5}
@@ -221,7 +221,7 @@ button{font:inherit;font-size:20px;padding:12px 30px;background:#50dc8c;color:#0
  <div id="mmain">
   <div id="pane-home">
    <div id="mleft">
-    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 54 · GOOGLE SIGN-IN ON</div>
+    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 55 · RELAY LOGIN LINK</div>
     <div id="gow"><button id="go">DEPLOY</button><div id="gosub"></div><div id="goarr">&#10148;</div></div>
     <p id="ms">Attackers start outside, grapple to the roof, breach the striped walls and plant the bomb on the green site. Defenders stop them or defuse it. Solo: you attack AI defenders. With friends in a room: no bots, players split into attackers and defenders.</p>
     <div id="dif"></div><div id="mapsel"></div>
@@ -2144,7 +2144,10 @@ function relayRows(el){const h=document.createElement('div');h.className='row';h
   i.style.cssText='width:200px;padding:6px 8px;background:#0c0f14;border:1px solid #3b4357;color:#e8edf5;font:600 13px monospace';i.oninput=()=>{o[k]=i.value.trim();try{localStorage.setItem('bp3d_relay',JSON.stringify(o))}catch(e){}relaySt()};
   i.onkeydown=e=>e.stopPropagation();r.appendChild(i);el.appendChild(r)};
  inp('USERNAME','u','text');inp('PASSWORD','p','password');
- const r=document.createElement('div');r.className='row';const b=document.createElement('span');b.className='opt';b.textContent='TEST RELAY';b.onclick=testRelay;r.appendChild(document.createElement('span'));r.appendChild(b);el.appendChild(r);relaySt()}
+ const r=document.createElement('div');r.className='row';const b=document.createElement('span');b.className='opt';b.textContent='TEST RELAY';b.onclick=testRelay;r.appendChild(document.createElement('span'));r.appendChild(b);el.appendChild(r);
+ // v55: link to the Metered dashboard, where the relay username and password are shown
+ {const r2=document.createElement('div');r2.className='row';r2.style.cssText='display:block;font-size:12px;color:#aab4c8;line-height:1.4';r2.innerHTML='Lets you play online with friends. Find your username and password on <a href="https://dashboard.metered.ca/" target="_blank" rel="noopener" style="color:#4ff0d8;font-weight:700">your Metered dashboard &#8599;</a> under TURN Server &gt; Credentials.';el.appendChild(r2)}
+ relaySt()}
 function relaySt(t,c){const s=$('rlst');if(!s)return;if(t){s.textContent=t;s.style.color=c||'#aab4c8';return}
  if(RELAY_USER&&RELAY_PASS){s.textContent='set inside the file';s.style.color='#50dc8c'}else{const l=relayLogin();s.textContent=l?'login saved':'not set';s.style.color=l?'#50dc8c':'#ff9a52'}}
 function testRelay(){const l=relayLogin();if(!l){relaySt('type a username and password first','#ff9a52');return}relaySt('testing...','#ffd24a');
