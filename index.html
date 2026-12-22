@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Breach Point 3D v55</title>
+<title>Breach Point 3D v56</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#0a0d12;font-family:Consolas,"Courier New",monospace;color:#e8edf5}
@@ -188,6 +188,19 @@ button{font:inherit;font-size:20px;padding:12px 30px;background:#50dc8c;color:#0
 #hbox button{transition:all .15s}
 #pick{animation:fadein .25s both}#pkops .o{transition:transform .12s,border-color .12s}#pkops .o:hover{transform:translateY(-3px)}
 .gm-t{transition:transform .12s,border-color .12s}.gm-t:hover{transform:translateY(-3px)}
+
+/* v56: online rooms */
+#nethelp{flex:0 0 100%;font:500 12px 'Segoe UI',Arial,sans-serif;color:#9fb3c8;line-height:1.35;margin-top:2px}
+#nroom{flex:none;display:none;background:rgba(14,20,28,.88);border:1px solid rgba(255,255,255,.08);border-left:3px solid #4ff0d8;padding:12px 14px;margin-top:8px;font-family:'Segoe UI',Arial,sans-serif;color:#e8edf5}
+#nroom .rh{font:800 12px 'Segoe UI',Arial,sans-serif;letter-spacing:2px;color:#9fb3c8}
+#nroom .rc{font:900 34px Consolas,monospace;letter-spacing:8px;color:#4ff0d8;margin:2px 0 8px}
+#nroom .rb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+#nroom .rb button{font:700 12px 'Segoe UI',Arial,sans-serif;padding:8px 10px;background:#1b2230;color:#fff;border:1px solid #38445a;cursor:pointer}
+#nroom .rb button:hover{border-color:#4ff0d8;color:#4ff0d8}#nroom .rb .lv{margin-left:auto;color:#ff9a8a}
+#nroom .pl{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06);font:600 14px 'Segoe UI',Arial,sans-serif}
+#nroom .pl i{font-style:normal;font:800 10px 'Segoe UI',Arial,sans-serif;padding:2px 6px;letter-spacing:1px}
+#nroom .pl .ta{background:#2c6fd6;width:auto}#nroom .pl .td{background:#d6612c;width:auto}#nroom .pl .e{color:#5d6878;font-weight:500}
+#nroom .rn{font:500 12px 'Segoe UI',Arial,sans-serif;color:#9fb3c8;margin-top:8px}
 </style>
 </head>
 <body>
@@ -221,11 +234,11 @@ button{font:inherit;font-size:20px;padding:12px 30px;background:#50dc8c;color:#0
  <div id="mmain">
   <div id="pane-home">
    <div id="mleft">
-    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 55 · RELAY LOGIN LINK</div>
+    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 56 · EASY ONLINE ROOMS</div>
     <div id="gow"><button id="go">DEPLOY</button><div id="gosub"></div><div id="goarr">&#10148;</div></div>
     <p id="ms">Attackers start outside, grapple to the roof, breach the striped walls and plant the bomb on the green site. Defenders stop them or defuse it. Solo: you attack AI defenders. With friends in a room: no bots, players split into attackers and defenders.</p>
     <div id="dif"></div><div id="mapsel"></div>
-    <div id="net"><button id="bh" class="b2">HOST ROOM</button><input id="code" maxlength="5" placeholder="CODE" autocomplete="off"><button id="bj" class="b2">JOIN ROOM</button></div><p id="ns" style="color:#50dc8c"></p>
+    <div id="net"><button id="bh" class="b2">HOST ROOM</button><input id="code" maxlength="5" placeholder="CODE" autocomplete="off"><button id="bj" class="b2">JOIN ROOM</button><div id="nethelp">Host a room and send your friend the code or invite link. They type the code and press JOIN. No login needed.</div></div><div id="nroom"></div><p id="ns" style="color:#50dc8c"></p>
    </div>
    <div id="hero"><div id="hbig"></div><div id="hspot"></div><img id="himg" alt=""><div id="hkeys">&#8592; &#8594; to switch operator</div><div id="hbox"><button id="hprev">&#9664;</button><div id="hinfo"><b id="hname"></b><span id="hdesc"></span><div class="bar"><u>HP</u><s><i id="hhp"></i></s><em id="hhpv"></em></div><div class="bar"><u>SPEED</u><s><i id="hsp"></i></s><em id="hspv"></em></div></div><button id="hnext">&#9654;</button></div></div>
   </div>
@@ -299,8 +312,8 @@ const RELAY_PASS='';
 // v40: the relay login can also be typed in-game (SETTINGS > MULTIPLAYER RELAY); it is saved on this computer only
 function relayLogin(){let u=RELAY_USER,p=RELAY_PASS;if(!(u&&p)){try{const o=JSON.parse(localStorage.getItem('bp3d_relay')||'{}');u=(o.u||'').trim();p=(o.p||'').trim()}catch(e){}}return u&&p?{u,p}:null}
 const RELAY_URLS=['turn:standard.relay.metered.ca:80','turn:standard.relay.metered.ca:80?transport=tcp','turn:standard.relay.metered.ca:443','turns:standard.relay.metered.ca:443?transport=tcp'];
-function relayList(){const l=relayLogin();return l?[{urls:RELAY_URLS,username:l.u,credential:l.p}]:[]}
-function rtcCfg(){return{config:{iceServers:[...relayList(),{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:global.stun.twilio.com:3478'}],sdpSemantics:'unified-plan'}}}
+function relayList(){const l=relayLogin(),a=l?[{urls:RELAY_URLS,username:l.u,credential:l.p}]:[];if(window.OPENRELAY56)a.push(OPENRELAY56);a.push({urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'});return a}
+function rtcCfg(){return{config:{iceServers:[...relayList(),{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}],sdpSemantics:'unified-plan'}}}
 const RELAY_OLD=RELAY_USER&&RELAY_PASS?[{urls:['turn:standard.relay.metered.ca:80','turn:standard.relay.metered.ca:80?transport=tcp','turn:standard.relay.metered.ca:443','turns:standard.relay.metered.ca:443?transport=tcp'],username:RELAY_USER,credential:RELAY_PASS}]:[];
 const RTC_CFG={config:{iceServers:[
  ...RELAY_OLD,
@@ -1971,7 +1984,7 @@ function joinInit(code){
    if(secs%3===0)netDiag(c.peerConnection,d=>{cs=d});
    if(st==='failed'||secs>=120){
     clearInterval(tick);try{c.close()}catch(x){}NET.mode='solo';$('net').style.display='flex';$('go').style.display='inline-block';
-    $('ns').textContent='Connection failed (ICE: '+st+'). '+cs+'. Check the room code and that the host has the room open. '+(relayLogin()?'The relay login is set; open SETTINGS and press TEST RELAY to check it.':'No relay login is set. Open the gear menu, SETTINGS, MULTIPLAYER RELAY, and type your metered.ca TURN username and password (you and your friend both).')+'';
+    $('ns').textContent='Connection failed (ICE: '+st+'). '+cs+'. Check the room code and that the host has the room open. '+(relayLogin()?'Your relay login is set; open SETTINGS and press TEST RELAY to check it.':'Try again in a moment, or both use a phone hotspot. Adding your own relay login in SETTINGS can also help.')+'';
     return;
    }
    $('ns').textContent='Connecting... '+secs+'s (ICE: '+st+'). '+cs+'. Still trying, please wait.';
@@ -2146,10 +2159,10 @@ function relayRows(el){const h=document.createElement('div');h.className='row';h
  inp('USERNAME','u','text');inp('PASSWORD','p','password');
  const r=document.createElement('div');r.className='row';const b=document.createElement('span');b.className='opt';b.textContent='TEST RELAY';b.onclick=testRelay;r.appendChild(document.createElement('span'));r.appendChild(b);el.appendChild(r);
  // v55: link to the Metered dashboard, where the relay username and password are shown
- {const r2=document.createElement('div');r2.className='row';r2.style.cssText='display:block;font-size:12px;color:#aab4c8;line-height:1.4';r2.innerHTML='Lets you play online with friends. Find your username and password on <a href="https://dashboard.metered.ca/" target="_blank" rel="noopener" style="color:#4ff0d8;font-weight:700">your Metered dashboard &#8599;</a> under TURN Server &gt; Credentials.';el.appendChild(r2)}
+ {const r2=document.createElement('div');r2.className='row';r2.style.cssText='display:block;font-size:12px;color:#aab4c8;line-height:1.4';r2.innerHTML='Optional. The game already has a free relay built in, so online play works without this. If you have your own Metered relay (faster, more reliable), find its username and password on <a href="https://dashboard.metered.ca/" target="_blank" rel="noopener" style="color:#4ff0d8;font-weight:700">your Metered dashboard &#8599;</a> under TURN Server &gt; Credentials.';el.appendChild(r2)}
  relaySt()}
 function relaySt(t,c){const s=$('rlst');if(!s)return;if(t){s.textContent=t;s.style.color=c||'#aab4c8';return}
- if(RELAY_USER&&RELAY_PASS){s.textContent='set inside the file';s.style.color='#50dc8c'}else{const l=relayLogin();s.textContent=l?'login saved':'not set';s.style.color=l?'#50dc8c':'#ff9a52'}}
+ if(RELAY_USER&&RELAY_PASS){s.textContent='set inside the file';s.style.color='#50dc8c'}else{const l=relayLogin();s.textContent=l?'your login saved':'optional: free relay built in';s.style.color='#50dc8c'}}
 function testRelay(){const l=relayLogin();if(!l){relaySt('type a username and password first','#ff9a52');return}relaySt('testing...','#ffd24a');
  let pc,done=false;const fin=(ok,msg)=>{if(done)return;done=true;try{pc.close()}catch(e){}relaySt(msg,ok?'#50dc8c':'#ff5a5a')};
  try{pc=new RTCPeerConnection({iceServers:relayList(),iceTransportPolicy:'relay'});pc.createDataChannel('t');
@@ -2157,7 +2170,8 @@ function testRelay(){const l=relayLogin();if(!l){relaySt('type a username and pa
   pc.onicecandidateerror=e=>{if(e.errorCode===401)fin(false,'wrong username or password')};
   pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')fin(false,'relay did not answer (login wrong or blocked)')};
   pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(e=>fin(false,'test failed'));setTimeout(()=>fin(false,'relay did not answer in 10s'),10000)}catch(e){fin(false,'test failed')}}
-function relayHint(){const n=$('ns');if(n&&NET.mode==='solo'&&!relayLogin()&&!n.dataset.rh){n.dataset.rh=1;n.textContent=(n.textContent?n.textContent+' ':'')+'Tip: before playing online, set your relay login in the gear menu > SETTINGS.'}}
+function relayHint(){return; // v56: the free relay is built in now
+const n=$('ns');if(n&&NET.mode==='solo'&&!relayLogin()&&!n.dataset.rh){n.dataset.rh=1;n.textContent=(n.textContent?n.textContent+' ':'')+'Tip: before playing online, set your relay login in the gear menu > SETTINGS.'}}
 // ---- v44: upstairs floor (an upper storey on the roof, reached by a staircase) ----
 const UPS=[{x0:12,z0:10,st:[17,14],rows:['###.######.###','#............#','.............#','#...#.##.....#','#...#.##......','#....#.#.....#','##.########.##']},
  {x0:13,z0:10,st:[20,13],rows:['####.######','#.........#','......#.#.#','#.....#.#..','##.########']}];
@@ -2277,6 +2291,46 @@ window.DRS53=1;(function(){let last=performance.now(),acc=0,n=0;function f(t){co
   if(fps<42)ns=Math.max(.6,DRS53-.1);else if(fps>57&&DRS53<1)ns=Math.min(1,DRS53+.05);
   if(ns!==DRS53){DRS53=+ns.toFixed(2);renderer.setPixelRatio(Math.min(devicePixelRatio,1)*DRS53);renderer.setSize(innerWidth,innerHeight)}}}else{acc=0;n=0}
  requestAnimationFrame(f)}requestAnimationFrame(f)})();
+</script>
+<script>
+// ---- v56: easy online rooms: free built-in relay, invite links, room card with player names ----
+(async function(){try{const user=(Math.floor(Date.now()/1000)+7*86400)+':bp3d',enc=new TextEncoder();
+ const k=await crypto.subtle.importKey('raw',enc.encode('openrelayprojectsecret'),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+ const sig=new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(user)));let b='';for(const x of sig)b+=String.fromCharCode(x);
+ window.OPENRELAY56={urls:['turn:staticauth.openrelay.metered.ca:80','turn:staticauth.openrelay.metered.ca:80?transport=tcp','turn:staticauth.openrelay.metered.ca:443','turns:staticauth.openrelay.metered.ca:443?transport=tcp'],username:user,credential:btoa(b)}}catch(e){console.warn('free relay unavailable',e)}})();
+function myName56(){try{const a=gaGet();if(a&&a.name)return String(a.name).slice(0,16)}catch(e){}return ''}
+function inviteLink56(){return /^https?:/.test(location.protocol)&&NET.code?location.origin+location.pathname+'?join='+NET.code:''}
+function copy56(t,btn){const done=()=>{const o=btn.textContent;btn.textContent='COPIED!';setTimeout(()=>btn.textContent=o,1400)};
+ try{navigator.clipboard.writeText(t).then(done,()=>{prompt('Copy this:',t)})}catch(e){prompt('Copy this:',t)}}
+function players56(){if(NET.mode==='host'){const l=[[myName56()||'You',0,1]];for(const id of Object.keys(R).map(Number).sort())l.push([R[id].name||('Friend '+id),R[id].team|0,0]);return l}
+ return NET.lob||[]}
+function lobbyCast56(){if(NET.mode!=='host')return;const p=players56().map((q,i)=>[i===0?(myName56()||'Host'):q[0],q[1]]);for(const c of NET.conns){try{c.send({t:'lob',p})}catch(e){}}}
+function roomDraw56(){const el=document.getElementById('nroom');if(!el)return;const on=(NET.mode==='host'&&NET.code&&NET.peer&&NET.peer.open)||NET.mode==='client';
+ if(!on||state==='play'){el.style.display='none';el.dataset.h='';const ms=document.getElementById('ms');if(ms)ms.style.display='';if(NET.mode==='solo')for(const id of['dif','mapsel']){const d=document.getElementById(id);if(d)d.style.display=''}return}el.style.display='block';
+ const host=NET.mode==='host',pl=players56(),me=host?0:(NET.id|0);
+ let h='<div class="rh">'+(host?'YOUR ROOM CODE':'JOINED ROOM')+'</div><div class="rc">'+(NET.code||'-----')+'</div><div class="rb">';
+ if(host){h+='<button id="rcc">COPY CODE</button>';if(inviteLink56())h+='<button id="rcl">COPY INVITE LINK</button>'}
+ h+='<button id="rlv" class="lv">LEAVE</button></div><div class="rh">PLAYERS '+pl.length+'/4</div>';
+ pl.forEach((q,i)=>{h+='<div class="pl"><i class="'+(q[1]?'td':'ta')+'">'+(q[1]?'DEF':'ATK')+'</i>'+String(q[0]).replace(/[<>&]/g,'')+(host&&i===0||!host&&i===me?' <span class="e">(you)</span>':'')+(i===0?' <span class="e">host</span>':'')+'</div>'});
+ for(let i=pl.length;i<4;i++)h+='<div class="pl"><span class="e">Waiting for a friend...</span></div>';
+ h+='<div class="rn">'+(host?(pl.length>1?'Everyone in? Press DEPLOY TEAM to start.':'Send the code or invite link to a friend. They type the code and press JOIN ROOM.'):'Waiting for the host to start the match. Pick your operator meanwhile.')+'</div>';
+ const ms=document.getElementById('ms');if(ms)ms.style.display='none';for(const id of['dif','mapsel']){const d=document.getElementById(id);if(d)d.style.display=host?'':'none'}if(!host&&$('ns').textContent.startsWith('Joined room'))$('ns').textContent='';if(el.dataset.h===h)return;el.dataset.h=h;el.innerHTML=h;const g=id=>document.getElementById(id);
+ if(g('rcc'))g('rcc').onclick=e=>{e.stopPropagation();copy56(NET.code,g('rcc'))};if(g('rcl'))g('rcl').onclick=e=>{e.stopPropagation();copy56(inviteLink56(),g('rcl'))};g('rlv').onclick=e=>{e.stopPropagation();leave56()}}
+function leave56(){try{for(const c of NET.conns)try{c.close()}catch(e){}if(NET.hc)try{NET.hc.close()}catch(e){}if(NET.peer)NET.peer.destroy()}catch(e){}
+ for(const id in R){try{if(R[id].m&&level)level.remove(R[id].m.g)}catch(e){}delete R[id]}
+ NET.mode='solo';NET.pvp=false;NET.peer=null;NET.conns=[];NET.hc=null;NET.code='';NET.id=0;NET.lob=null;
+ $('net').style.display='flex';$('go').style.display='inline-block';$('go').textContent='DEPLOY';$('ns').textContent='You left the room.';roomDraw56()}
+const _lobby56=lobby;lobby=function(){_lobby56();$('ns').textContent='';roomDraw56();lobbyCast56()};
+const _hm56=hostMsg;hostMsg=function(c,m){if(m&&m.t==='hi'){const o=R[c.pid];if(o)o.name=String(m.n||'').slice(0,16);lobby();return}return _hm56(c,m)};
+const _cm56=clientMsg;clientMsg=function(m){if(m&&m.t==='lob'){NET.lob=m.p;roomDraw56();return}const r=_cm56(m);
+ if(m&&m.t==='wel'){try{NET.hc.send({t:'hi',n:myName56()||''})}catch(e){}roomDraw56()}if(m&&m.t==='busy')roomDraw56();return r};
+const _ji56=joinInit;joinInit=function(code){const r=_ji56(code);NET.code=(code||'').trim().toUpperCase();return r};
+const _dp56=dropPlayer;dropPlayer=function(c){_dp56(c);if(state!=='play')lobby()};
+setInterval(()=>{if(state!=='play'&&NET.mode!=='solo')roomDraw56()},1500);
+{const gw=document.getElementById('gow'),rm=document.getElementById('nroom');if(gw&&rm)gw.after(rm)}
+// invite links: ...?join=CODE fills the code and joins
+(function(){try{const q=new URLSearchParams(location.search).get('join');if(!q)return;const c=q.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,5);if(c.length<5)return;
+ history.replaceState(null,'',location.pathname);$('code').value=c;$('ns').textContent='Joining room '+c+'...';setTimeout(()=>{if(NET.mode==='solo'&&state!=='play')try{joinInit(c)}catch(e){}},1800)}catch(e){}})();
 </script>
 </body>
 </html>
