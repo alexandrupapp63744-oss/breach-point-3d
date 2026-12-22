@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Breach Point 3D v56</title>
+<title>Breach Point 3D v57</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#0a0d12;font-family:Consolas,"Courier New",monospace;color:#e8edf5}
@@ -201,6 +201,16 @@ button{font:inherit;font-size:20px;padding:12px 30px;background:#50dc8c;color:#0
 #nroom .pl i{font-style:normal;font:800 10px 'Segoe UI',Arial,sans-serif;padding:2px 6px;letter-spacing:1px}
 #nroom .pl .ta{background:#2c6fd6;width:auto}#nroom .pl .td{background:#d6612c;width:auto}#nroom .pl .e{color:#5d6878;font-weight:500}
 #nroom .rn{font:500 12px 'Segoe UI',Arial,sans-serif;color:#9fb3c8;margin-top:8px}
+
+/* v57: map + difficulty live on the deploy screen, not the home screen */
+#pick>*{flex-shrink:0}
+#pkset{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px;max-width:980px}
+#pkset #mapsel,#pkset #dif{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(14,20,28,.82);border:1px solid rgba(255,255,255,.08);border-left:3px solid #52c4f0;padding:10px 12px}
+#pkset #mapsel::before,#pkset #dif::before{flex:0 0 100%;font:italic 800 12px 'Segoe UI',Arial,sans-serif;color:#9fb3c8;letter-spacing:2px}
+#pkset #mapsel::before{content:'MAP'}#pkset #dif::before{content:'DIFFICULTY (BOTS)'}
+#pkset .d{font:700 14px 'Segoe UI',Arial,sans-serif;background:#10151d;border:1px solid #2a3344;color:#e8edf5;padding:8px 16px}
+#pkset .d.s{border-color:#4ff0d8;background:linear-gradient(135deg,#1d6f88,#21a59a);color:#fff}
+#pkset #mapsel .d{display:flex;align-items:center;gap:8px;padding:6px 10px}#pkset #mapsel .d img{width:54px;height:45px;image-rendering:pixelated;border:1px solid rgba(255,255,255,.15);background:#06090d}
 </style>
 </head>
 <body>
@@ -226,7 +236,7 @@ button{font:inherit;font-size:20px;padding:12px 30px;background:#50dc8c;color:#0
  <div id="objw"><div id="obj"></div><span id="objt"></span></div>
 </div>
 <div id="setp"><div class="box"><h2>SETTINGS</h2><div id="setrows"></div><div class="btns"><div id="setok">DONE</div><div id="setdef">RESET</div></div></div></div>
-<div id="pick"><h2>CHOOSE YOUR OPERATOR</h2><div class="sub">PICK AN OPERATOR AND YOUR GADGETS, THEN PRESS READY</div><div id="pkops"></div><div id="pkinfo"></div><div id="pkgad"></div><button id="pkgo">READY</button><div id="pkt"></div></div>
+<div id="pick"><h2>CHOOSE YOUR OPERATOR</h2><div class="sub">PICK AN OPERATOR AND YOUR GADGETS, THEN PRESS READY</div><div id="pkops"></div><div id="pkinfo"></div><div id="pkgad"></div><div id="pkset"></div><button id="pkgo">READY</button><div id="pkt"></div></div>
 <div id="win"></div><div id="menu" class="m-home">
  <div id="mbg"><i class="g1"></i><i class="g2"></i><i class="g3"></i><b class="grid"></b><b class="scan"></b><b class="vig"></b></div>
  <div id="mnav"><span class="logo">BREACH<em>POINT</em></span><span class="tab on" id="t-home">HOME</span><span class="tab" id="t-ops">OPERATORS</span><span class="tab" id="t-stats">STATS</span><span class="tab" id="t-how">HOW TO PLAY</span><span class="sp"></span><span id="gacct"></span><span id="best">BEST 0</span><span id="gear">&#9881;</span>
@@ -234,7 +244,7 @@ button{font:inherit;font-size:20px;padding:12px 30px;background:#50dc8c;color:#0
  <div id="mmain">
   <div id="pane-home">
    <div id="mleft">
-    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 56 · EASY ONLINE ROOMS</div>
+    <h1 id="mt">BREACH POINT 3D</h1><div class="ver">VERSION 57 · CLEANER MENU</div>
     <div id="gow"><button id="go">DEPLOY</button><div id="gosub"></div><div id="goarr">&#10148;</div></div>
     <p id="ms">Attackers start outside, grapple to the roof, breach the striped walls and plant the bomb on the green site. Defenders stop them or defuse it. Solo: you attack AI defenders. With friends in a room: no bots, players split into attackers and defenders.</p>
     <div id="dif"></div><div id="mapsel"></div>
@@ -2331,6 +2341,13 @@ setInterval(()=>{if(state!=='play'&&NET.mode!=='solo')roomDraw56()},1500);
 // invite links: ...?join=CODE fills the code and joins
 (function(){try{const q=new URLSearchParams(location.search).get('join');if(!q)return;const c=q.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,5);if(c.length<5)return;
  history.replaceState(null,'',location.pathname);$('code').value=c;$('ns').textContent='Joining room '+c+'...';setTimeout(()=>{if(NET.mode==='solo'&&state!=='play')try{joinInit(c)}catch(e){}},1800)}catch(e){}})();
+</script>
+<script>
+// ---- v57: move map + difficulty off the home screen onto the deploy (pick) screen ----
+(function(){const s=document.getElementById('pkset');for(const id of['mapsel','dif']){const e=document.getElementById(id);if(s&&e)s.appendChild(e)}
+ const ms=document.getElementById('ms');if(ms)ms.textContent='Press DEPLOY to choose your map, difficulty, operator and gadgets. Solo: you attack AI defenders. With friends in a room: no bots, players split into attackers and defenders.'})();
+const _op57=openPick;openPick=function(){const r=_op57();const s=document.getElementById('pkset');if(s){const nb=NET.mode!=='solo';const d=document.getElementById('dif');if(d)d.style.display=nb?'none':'';const m=document.getElementById('mapsel');if(m)m.style.display=''}
+ const h=document.querySelector('#pick h2');if(h)h.textContent='SET UP YOUR MATCH';const sb=document.querySelector('#pick .sub');if(sb)sb.textContent='PICK AN OPERATOR, GADGETS AND MAP, THEN PRESS READY';return r};
 </script>
 </body>
 </html>
